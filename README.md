@@ -57,16 +57,25 @@ Each contributor should verify instruction loading in a fresh session on their o
 
 Choose a scoped issue for the first implementation task. Have the maintainer assign exactly one human owner (self-assign requires repository permission). Record assistant, branch/current commit, dependencies and acceptance criteria using the issue template before implementation. Multi-session work is issue-scoped.
 
+Start from a clean checkout. Confirm that `origin` points to this repository and that the issue is assigned to you. Fetch the tip of `master` into `FETCH_HEAD` without switching to or updating local `master`. If the remote tip changes during verification, fetch and verify it again before creating the branch.
+
 ```powershell
-git switch master
-git pull --ff-only origin master
+git remote get-url origin
 gh issue list --state open
 $issue = Read-Host 'Assigned implementation issue number'
 $slug = Read-Host 'Short branch slug (lowercase words with hyphens)'
 gh issue view $issue
-gh issue edit $issue --add-assignee '@me'
 $branch = "task/$issue-$slug"
-git switch -c $branch
+$changes = git status --porcelain
+if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Start in a clean worktree.' }
+git fetch --no-tags --refmap= origin refs/heads/master
+if ($LASTEXITCODE -ne 0) { throw 'Could not fetch master.' }
+$base = git rev-parse --verify 'FETCH_HEAD^{commit}'
+if ($LASTEXITCODE -ne 0) { throw 'Fetched base is not a commit.' }
+$remote = git ls-remote --exit-code origin refs/heads/master
+if ($LASTEXITCODE -ne 0 -or ($remote -split '\s+')[0] -ne $base) { throw 'Fetch and verify master again.' }
+git switch --no-track -c $branch $base
+if ($LASTEXITCODE -ne 0) { throw 'Could not create a fresh task branch.' }
 git rev-parse HEAD
 codex
 # Or run: claude
@@ -80,4 +89,6 @@ git push -u origin $branch
 gh pr create --base master --fill
 ```
 
-Fill the PR template and include `Closes #<issue-number>` only when its scope is complete. Request the other contributor's review. Before editing a shared sprite, explicitly agree on one active editor; comments are not an atomic lock. Hand off with completed work, exact commit, changed assets/interfaces, checks/visual evidence, remaining work, blockers and next human owner. Keep credentials out of instructions and commits.
+Fill the PR template and include `Closes #<issue-number>` only when its scope is complete. An independent human reviewer must approve the current PR head and all required checks must pass. Merge into `master` through the PR using **Create a merge commit** (non-fast-forward). Do not self-approve or bypass review or checks.
+
+Before editing a shared sprite, explicitly agree on one active editor; comments are not an atomic lock. Hand off with completed work, exact commit, changed assets/interfaces, checks/visual evidence, remaining work, blockers and next human owner. Keep credentials out of instructions and commits.
