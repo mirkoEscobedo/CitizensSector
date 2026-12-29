@@ -35,7 +35,7 @@ outputs/
 reference-private/
 *.blend1
 
-# workspace-template:thin-state:start
+# Selected project metadata, history, and resumption files
 !.agentic/
 .agentic/*
 !.agentic/project.json
@@ -44,7 +44,6 @@ reference-private/
 !.agentic/history/migration-index.json
 !.agentic/resumption/
 !.agentic/resumption/**
-# workspace-template:thin-state:end
 
 # Repository-local development tooling and onboarding verification
 node_modules/
