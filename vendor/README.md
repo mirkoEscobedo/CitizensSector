@@ -1,3 +1,7 @@
+# Historical tooling provenance
+
+The former development package has been retired. The hashes and adoption notes below describe the earlier setup. They are retained for audit only. Use the root README for current setup.
+
 # Retained workspace-template package
 
 Copied byte-for-byte from [`mirkoEscobedo/NearFuture` at `0a531d7e150f0a94dc961abcb7118e81001245be`](https://github.com/mirkoEscobedo/NearFuture/blob/0a531d7e150f0a94dc961abcb7118e81001245be/vendor/workspace-template-win32-x64-0.9.0-alpha.0.tgz). Only this tooling archive was adopted; no NearFuture runtime, Rust commands, backlog or branch policy was copied.

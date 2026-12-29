@@ -6,19 +6,26 @@ Everything created by this experiment stays in this folder, apart from the image
 
 ## Windows PowerShell
 
+Follow the [root setup guide](../README.md) to clone the repository. The root npm scripts require no npm dependency installation. From the repository root, set up and check the Python lab separately.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\ship-sprite-lab\scripts\setup.ps1
+npm.cmd run lab -- doctor
+npm.cmd run check
+```
+
+Python 3.12+ with pip and venv is required. Lab setup creates an isolated local `.venv`, installs the lab, checks its dependencies and runs `doctor`. Python package downloads are needed on first setup. Pillow 12.3.0 and NumPy 2.3.5 are pinned. Move a legacy shared-runtime `.venv` aside before rerunning setup. `doctor` records actual versions and paths. `check` runs seven software and data gates without private generated outputs or game data.
+
+For art work, run `python -m sprite_lab …` from this folder using the venv interpreter. Set `STARSECTOR_HOME` for native-reference discovery. Edit `experiment.json` for the export installation and experiment defaults. The example-based export and native cohort require game data. Baseline generation can run independently.
+
 ```powershell
 Set-Location .\ship-sprite-lab # from your CitizensSector clone
-./scripts/setup.ps1
-./.venv/Scripts/python.exe -m sprite_lab doctor
-./.venv/Scripts/python.exe -m sprite_lab check
 ./.venv/Scripts/python.exe -m sprite_lab run --ship idris --methods available
 ./.venv/Scripts/python.exe -m sprite_lab compare --ship idris
 ./.venv/Scripts/python.exe -m sprite_lab validate --ship idris
 ./.venv/Scripts/python.exe -m sprite_lab export --ship idris --candidate A04
 Start-Process ./outputs/idris/report.html
 ```
-
-The [root tooling install](../README.md) is `npm ci` and is independent of Python. Run this lab's `scripts/setup.ps1` separately when working on lab tasks. Python 3.12+ is required; Pillow 12.3.0 and NumPy 2.3.5 are pinned. Lab setup creates an isolated local `.venv` with pip, installs the lab (initial Python package downloads required), and runs `doctor`. A legacy shared-runtime `.venv` must be moved aside before rerunning lab setup; no maintainer-specific runtime is used. `doctor` records actual versions and paths. `check` reuses seven software/data gates without private generated outputs or game data. Run `python -m sprite_lab …` from this folder using the venv interpreter. Set `STARSECTOR_HOME` for native-reference discovery; edit `experiment.json` for the export installation and experiment defaults. Missing game data blocks the example-based export/native cohort, not baseline generation.
 
 `run --methods baseline` regenerates only the fast normalized sources. `run --methods available` uses the saved image-model result and caches deterministic rendering; `--force` re-renders deterministic outputs without any image-provider call. Ctrl+C retains completed images and cached provider output. The CLI launches no local model server, Blender or game process and owns no unrelated processes. The initial lab never installed Blender or used other development environments.
 

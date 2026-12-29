@@ -1,6 +1,8 @@
 # Windows onboarding evidence — issue #1
 
-## Current path: direct npm, Python lab separate
+Both sections record historical issue #1 results from before the workspace-template retirement in issue #9. See the [root README](../README.md) for current setup and contributor verification.
+
+## Historical evidence — direct npm with the retained package
 
 Corrected implementation tested at **`f95d19847cc12d8c92dc5d81552d6d6b6a018496`** on `task/1-windows-onboarding`, continuing PR #2 to `master`. Subsequent documentation-only changes record these results and the standard npm shim behavior. Human owner: mirkoEscobedo; assistant: Codex. No source art, package build, lockfile, provenance, adoption state or Claude import changed in this correction.
 
@@ -37,7 +39,7 @@ npm ci
 
 The successful commands returned 0. The missing skill returned **66 / SKILL_NOT_FOUND**; the unsupported option reached the executable and returned **64 / INVALID_ARGUMENT**. These expected failures verify both argument forwarding and npm's propagation of tool exit status. No custom launcher ran. npm's generated `.bin/workspace-template` shims remained installed normally. Python stayed absent from PATH and no lab venv was created during this phase. After restoring PATH, `git diff --exit-code` passed and `git status --porcelain` was empty, including after repeated installation.
 
-One concrete host-shim finding: this machine's installed `npm.ps1` consumes the bare `--` separator, dropping `--json` or treating `--unsupported` as npm configuration. Command Prompt's `npm` and PowerShell's standard `npm.cmd` preserve the arguments. README now documents Command Prompt commands and the `npm.cmd` spelling for PowerShell. The repository does not add a replacement launcher or modify npm's shims.
+One concrete host-shim finding: this machine's installed `npm.ps1` consumes the bare `--` separator, dropping `--json` or treating `--unsupported` as npm configuration. Command Prompt's `npm` and PowerShell's standard `npm.cmd` preserve the arguments. The issue #1 README documented Command Prompt commands and the `npm.cmd` spelling for PowerShell. The repository does not add a replacement launcher or modify npm's shims.
 
 | Check | Actual corrected-path result |
 | --- | --- |
@@ -69,13 +71,13 @@ git status --porcelain
 
 Lab setup, pip dependency validation, doctor and all seven existing software/data gates passed. Largest transform round-trip error: 5.773159728050814e-15 px. Packaged verification passed `cmd.exe /d /c npm.cmd run check` under Windows Job Object ownership. The clone's venv uses Python 3.13.15 with `include-system-site-packages = false`, Pillow 12.3.0 and NumPy 2.3.5. This run used cached Python wheels plus build backend resolution; a first lab install requires separate setuptools/Pillow/NumPy downloads. Tracked diff/status remained empty. No image provider or game launch occurred.
 
-No new agent-loading session, visual art review, Blender render or in-game test was performed for this invocation-only correction. The earlier local art-regression and agent-file checks below remain historical evidence. Fresh-clone art replay still requires authorized private outputs; the friend's physical-machine agent-loading check remains a handoff step. The retained alpha's previously recorded optional `update status` limitation is unchanged; it was not rerun for this correction.
+No new agent-loading session, visual art review, Blender render or in-game test was performed for this invocation-only correction. The earlier local art-regression and agent-file checks below remain historical evidence. Fresh-clone art replay required authorized private outputs. A first-use agent-loading check on the other contributor's machine remained open at handoff. The retained alpha's previously recorded optional `update status` limitation is unchanged; it was not rerun for this correction.
 
 Completed correction: direct npm entries, removal of the root bootstrap/custom package launcher, consistent onboarding instructions, separate lab setup, corrected lab-helper error and revised verification evidence. Next human owner: mirkoEscobedo for PR review/merge and the friend's first-use check. No shared sprite assets or ownership changed.
 
 ## Historical evidence — superseded bootstrap path
 
-The evidence below describes the earlier PowerShell bootstrap implementation through `353d2d5a26488c4f5760c284c7f23fd458680fef`. That root bootstrap and custom package launcher were removed by the direct npm scope correction. Commands below are retained as history, not current onboarding instructions or proof of the corrected path. Current contributor commands are in README.md; corrected-path results are recorded above.
+The evidence below describes the earlier PowerShell bootstrap implementation through `353d2d5a26488c4f5760c284c7f23fd458680fef`. That root bootstrap and custom package launcher were removed by the direct npm scope correction. The commands below record that earlier test. Results for the later direct npm path appear above.
 
 Implementation owner: mirkoEscobedo. Assistant: Codex. Branch: `task/1-windows-onboarding`, targeting existing `master`. Implementation tested at `d21d0ff` (full commit in Git history); later documentation-only changes record this evidence. No other human editor or sprite asset editor is active in this task. Dependencies: approved retained archive; separately installed Windows prerequisites and first-use Python package downloads. Acceptance criteria remain in [issue #1](https://github.com/mirkoEscobedo/CitizensSector/issues/1).
 
@@ -127,9 +129,9 @@ The new public `sprite_lab check` seam was first run before implementation and f
 
 ### Historical agent loading and unavailable evidence
 
-- Root `AGENTS.md` was generated by the installed tool's sealed `adopt plan/apply`, then explicitly read in this Codex session. Its managed block is retained; project checks/ownership guidance follow it. Since the file was created during this session, automatic discovery in a fresh Codex session was **not tested**. Installed CLI version was checked: codex-cli 0.154.0.
+- Root `AGENTS.md` was generated by the installed tool's sealed `adopt plan/apply`, then explicitly read in this Codex session. At the tested revision, its managed block preceded the project checks and ownership guidance. Since the file was created during this session, automatic discovery in a fresh Codex session was **not tested**. Installed CLI version was checked: codex-cli 0.154.0.
 - `CLAUDE.md` was checked as a regular tracked file (Git mode 100644), containing the literal `@AGENTS.md` import outside fences. Claude Code was not installed on PATH, so **no actual Claude session or `/context` test ran**.
-- A friend's physical-machine first use remains a handoff step: start a fresh agent from the clone root, confirm loaded instructions (Claude `/context`), then run setup/checks with their own accounts. Do not treat this pending check as an implementation blocker.
+- The issue #1 handoff left another contributor's first-use check pending. It called for a fresh agent session from the clone root, confirmation that instructions loaded (Claude `/context`), and setup and checks under the contributor's own accounts.
 - Clean clones lack the private cached M4 response, generated candidates and exported hull. Full art replay/validation there is unavailable until the human owner supplies authorized inputs. The local regression run is separate evidence, not proof of a clean-clone visual result. No new visual quality review, Blender/M2/M3 run or in-game smoke test was performed; no game readiness is claimed.
 - Runtime debugger providers are optional and unavailable/unqualified in package doctor output; no debugger qualification is claimed.
 
